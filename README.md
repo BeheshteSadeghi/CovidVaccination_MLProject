@@ -1,6 +1,20 @@
-# COVID-19 Vaccination Data Analysis
+# Historical Vaccination Counts
 
-Explore historical vaccination rollouts and backtest a short-horizon count model for a selected country.
+Explores reported vaccination rollouts and benchmarks short-horizon daily counts for a selected country.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | Python · pandas · Gradient boosting |
+| Entry point | [`baseline.py`](baseline.py) |
+| Focus | time-series · data-analysis · gradient-boosting · vaccination-data |
+
+## How it works
+
+`Country series → daily lags → chronological holdout → compare with prior-week counts`
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements.txt
@@ -11,6 +25,18 @@ Use `python baseline.py --country "United States"` to select a country. The last
 
 [Covid_Vaccination.ipynb](Covid_Vaccination.ipynb) includes the original cross-country plots and exploratory regression experiments. The source columns in [country_vaccinations.csv](country_vaccinations.csv) record the provenance of individual series.
 
-## Example result
+## Verification
 
-For the bundled US series and its June–July 2021 holdout, gradient boosting gave a **116,718 vaccinations/day MAE**, compared with **246,466** for the previous-week baseline.
+For the bundled US test period, gradient boosting MAE was 116,718 vaccinations per day versus 246,466 for the previous-week baseline.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`baseline.py`](baseline.py) | Chronological benchmark |
+| [`Covid_Vaccination.ipynb`](Covid_Vaccination.ipynb) | Exploratory analysis |
+| [`country_vaccinations.csv`](country_vaccinations.csv) | Historical series |
+
+## Scope
+
+The dated dataset reflects reporting patterns in a historical snapshot. Results do not measure present-day conditions.

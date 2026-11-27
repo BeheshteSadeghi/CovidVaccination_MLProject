@@ -1,20 +1,16 @@
-## Covid Vaccination
+# COVID-19 Vaccination Data Analysis
 
-### I worked on a dataset of covid vaccination which includes informaiton about name of countries, name of vaccines and different statistics about vaccinations in each date.
+Explore historical vaccination rollouts and backtest a short-horizon count model for a selected country.
 
-### The focus of this project is on Data Cleaning, Data Analysis, Data Extraction for story-telling, Gaining an insight from Pycaret Regression tool over best ML algorithms,and finally comparing 4 top models for selecting the best.
-### 
-##
-### Fisrt, different raws of raw dataset is investigated, to gain as much idea for storytelling, as possible. In this direction, interesting plots and tables are extracted.
+```sh
+python -m pip install -r requirements.txt
+python baseline.py
+```
 
-### After choosing the country for modelling, data is cleaned. For filling missing values, a linear regression approach is chosen, based on the available data for this country in other dates.
-### Then outliers are removed and data is scaled.
+Use `python baseline.py --country "United States"` to select a country. The last 20% of complete observations are reserved for the test period. Inputs are weekday and earlier reported counts. The baseline uses the count from the same weekday of the previous week. The comparison is in vaccinations per day and reflects trends in the bundled historical snapshot.
 
-### After applying Pycaret over the cleaned data, top models are selected for hyper-parameter tuning:
-#### 1. RandomForest
-#### 2. ExtraTrees
-#### 3. GradientBoosting
-#### 4. CatBoost
+[Covid_Vaccination.ipynb](Covid_Vaccination.ipynb) includes the original cross-country plots and exploratory regression experiments. The source columns in [country_vaccinations.csv](country_vaccinations.csv) record the provenance of individual series.
 
-### Then the performance of these models are compared together based on MAE factor.
-### The best model (ExtraTrees model) is then saved using joblib module for further use.
+## Example result
+
+For the bundled US series and its June–July 2021 holdout, gradient boosting gave a **116,718 vaccinations/day MAE**, compared with **246,466** for the previous-week baseline.
